@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 01: Recorrer con For y While</title>
+    <style>
+        body { font-family: 'Consolas', monospace; margin: 30px; background-color: #e9ecef; color: #343a40; }
+        .container { 
+            background-color: #ffffff; 
+            padding: 30px; 
+            border-radius: 8px; 
+            box-shadow: 0 0 15px rgba(0,0,0,0.2); 
+            /* AJUSTE CLAVE: Ancho más pequeño y centrado */
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 { color: #007bff; border-bottom: 3px double #007bff; padding-bottom: 10px; margin-bottom: 25px; text-align: center; }
+        .array-info { background-color: #f8f9fa; border: 1px solid #dee2e6; padding: 10px; margin-bottom: 20px; font-weight: bold; }
+        button { background-color: #28a745; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; font-size: 1em; transition: background-color 0.3s; }
+        button:hover { background-color: #218838; }
+        .result-box { margin-top: 25px; border-top: 2px solid #ccc; padding-top: 15px; }
+        h2 { color: #dc3545; border-left: 5px solid #dc3545; padding-left: 10px; margin-top: 20px; }
+        .item { padding: 5px 0; border-bottom: 1px dotted #e9ecef; }
+        .highlight { color: #007bff; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>EJERCICIO 01: RECORRER CON FOR Y WHILE</h1>
+        <div class="array-info">Array de Ejemplo: [15, 8, 23, 42, 7, 99, 14, 33, 50, 61]</div>
+
+        <button onclick="ejecutarEjercicio01()">Iniciar Recorrido</button>
+
+        <div id="output-ej01" class="result-box">
+            </div>
+    </div>
+
+    <script>
+        function ejecutarEjercicio01() {
+            const miArray = [15, 8, 23, 42, 7, 99, 14, 33, 50, 61];
+            const outputElement = document.getElementById('output-ej01');
+            outputElement.innerHTML = ''; // Limpiar resultados anteriores
+
+            // --- RECORRIDO CON FOR ---
+            let outputFor = '<h2>RECORRIDO CON FOR</h2>';
+            for (let i = 0; i < miArray.length; i++) {
+                outputFor += `<p class="item">Índice ${i}: Valor <span class="highlight">${miArray[i]}</span></p>`;
+            }
+            outputElement.innerHTML += outputFor;
+
+            // --- RECORRIDO CON WHILE ---
+            let outputWhile = '<h2>RECORRIDO CON WHILE</h2>';
+            let i = 0;
+            while (i < miArray.length) {
+                outputWhile += `<p class="item">Índice ${i}: Valor <span class="highlight">${miArray[i]}</span></p>`;
+                i++;
+            }
+            outputElement.innerHTML += outputWhile;
+        }
+    </script>
+</body>
+</html>
